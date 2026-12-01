@@ -1,0 +1,10 @@
+deploy-pages:
+  image: alpine:3.22
+  stage: deploy
+  tags:
+    - pages-no-cui
+  script:
+    - test -s public/index.html
+  pages: true
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
